@@ -1,0 +1,879 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/mariahelenamacedo-sys/consultoria-estatistica/blob/main/Series_temporais\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!git clone https://github.com/mariahelenamacedo-sys/series_temporais.git"
+      ],
+      "metadata": {
+        "id": "DtYwr6baCIhI",
+        "outputId": "84a89b47-7b62-46d5-94e1-9cadda7d5255",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "execution_count": 1,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Cloning into 'series_temporais'...\n",
+            "remote: Enumerating objects: 38, done.\u001b[K\n",
+            "remote: Counting objects: 100% (38/38), done.\u001b[K\n",
+            "remote: Compressing objects: 100% (29/29), done.\u001b[K\n",
+            "remote: Total 38 (delta 6), reused 37 (delta 5), pack-reused 0 (from 0)\u001b[K\n",
+            "Receiving objects: 100% (38/38), 25.43 MiB | 4.25 MiB/s, done.\n",
+            "Resolving deltas: 100% (6/6), done.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "%cd series_temporais"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "alUbB1k5NiOx",
+        "outputId": "653d87ad-71c6-4d88-c52c-feacd36c261e"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "/content/series_temporais\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!ls -la"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "0qkI7pYuNkev",
+        "outputId": "61f40576-1843-4158-a547-5ab6140b6624"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "total 26264\n",
+            "drwxr-xr-x 5 root root     4096 Aug 19 18:08  .\n",
+            "drwxr-xr-x 1 root root     4096 Aug 19 18:08  ..\n",
+            "-rw-r--r-- 1 root root     7549 Aug 19 18:08 'Apresentaçao vendas R.R'\n",
+            "drwxr-xr-x 3 root root     4096 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO_files'\n",
+            "-rw-r--r-- 1 root root    36200 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO.html'\n",
+            "-rw-r--r-- 1 root root     9148 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO.qmd'\n",
+            "drwxr-xr-x 8 root root     4096 Aug 19 18:08  .git\n",
+            "-rw-r--r-- 1 root root   217996 Aug 19 18:08 'Lista 1.docx'\n",
+            "-rw-r--r-- 1 root root        0 Aug 19 18:08  main\n",
+            "drwxr-xr-x 3 root root     4096 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA_files'\n",
+            "-rw-r--r-- 1 root root    69066 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.html'\n",
+            "-rw-r--r-- 1 root root    13188 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.qmd'\n",
+            "-rw-r--r-- 1 root root   274216 Aug 19 18:08 'Relatorio series pib.docx'\n",
+            "-rw-r--r-- 1 root root   262664 Aug 19 18:08 'relatorio series vendas.docx'\n",
+            "-rw-r--r-- 1 root root     3708 Aug 19 18:08 'SCRIPT CERVEJA.R'\n",
+            "-rw-r--r-- 1 root root    11302 Aug 19 18:08 'script lista 1.R'\n",
+            "-rw-r--r-- 1 root root    12132 Aug 19 18:08 'script pib.R'\n",
+            "-rw-r--r-- 1 root root    10330 Aug 19 18:08 'script vendas.R'\n",
+            "-rw-r--r-- 1 root root  6509279 Aug 19 18:08 'slide series pib (tendencia).pdf'\n",
+            "-rw-r--r-- 1 root root 19411546 Aug 19 18:08 'slide series vendas (sazonalidade).pdf'\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "%cd /content/series_temporais\n",
+        "!git pull origin main"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "HE2fz6fzNnPw",
+        "outputId": "bfcaa3cc-a76b-4241-a200-7719328ab3ce"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "/content/series_temporais\n",
+            "From https://github.com/mariahelenamacedo-sys/series_temporais\n",
+            " * branch            main       -> FETCH_HEAD\n",
+            "Already up to date.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!git add analise_cerveja.qmd\n",
+        "!git commit -m \"Adiciona análise de séries temporais\"\n",
+        "!git push origin main"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1D-sZ6PeNqfA",
+        "outputId": "40044500-eeb6-4aba-826d-b23916454482"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "fatal: pathspec 'analise_cerveja.qmd' did not match any files\n",
+            "Author identity unknown\n",
+            "\n",
+            "*** Please tell me who you are.\n",
+            "\n",
+            "Run\n",
+            "\n",
+            "  git config --global user.email \"you@example.com\"\n",
+            "  git config --global user.name \"Your Name\"\n",
+            "\n",
+            "to set your account's default identity.\n",
+            "Omit --global to set the identity only in this repository.\n",
+            "\n",
+            "fatal: unable to auto-detect email address (got 'root@d193892246c3.(none)')\n",
+            "fatal: could not read Username for 'https://github.com': No such device or address\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import files\n",
+        "\n",
+        "uploaded = files.upload()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 110
+        },
+        "id": "0IbYBQt0N6X4",
+        "outputId": "c07c2b1b-d380-4254-d23b-017560c2b976"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.HTML object>"
+            ],
+            "text/html": [
+              "\n",
+              "     <input type=\"file\" id=\"files-f605c98f-e199-4178-9ffc-88cb390401ba\" name=\"files[]\" multiple disabled\n",
+              "        style=\"border:none\" />\n",
+              "     <output id=\"result-f605c98f-e199-4178-9ffc-88cb390401ba\">\n",
+              "      Upload widget is only available when the cell has been executed in the\n",
+              "      current browser session. Please rerun this cell to enable.\n",
+              "      </output>\n",
+              "      <script>// Copyright 2017 Google LLC\n",
+              "//\n",
+              "// Licensed under the Apache License, Version 2.0 (the \"License\");\n",
+              "// you may not use this file except in compliance with the License.\n",
+              "// You may obtain a copy of the License at\n",
+              "//\n",
+              "//      http://www.apache.org/licenses/LICENSE-2.0\n",
+              "//\n",
+              "// Unless required by applicable law or agreed to in writing, software\n",
+              "// distributed under the License is distributed on an \"AS IS\" BASIS,\n",
+              "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n",
+              "// See the License for the specific language governing permissions and\n",
+              "// limitations under the License.\n",
+              "\n",
+              "/**\n",
+              " * @fileoverview Helpers for google.colab Python module.\n",
+              " */\n",
+              "(function(scope) {\n",
+              "function span(text, styleAttributes = {}) {\n",
+              "  const element = document.createElement('span');\n",
+              "  element.textContent = text;\n",
+              "  for (const key of Object.keys(styleAttributes)) {\n",
+              "    element.style[key] = styleAttributes[key];\n",
+              "  }\n",
+              "  return element;\n",
+              "}\n",
+              "\n",
+              "// Max number of bytes which will be uploaded at a time.\n",
+              "const MAX_PAYLOAD_SIZE = 100 * 1024;\n",
+              "\n",
+              "function _uploadFiles(inputId, outputId) {\n",
+              "  const steps = uploadFilesStep(inputId, outputId);\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  // Cache steps on the outputElement to make it available for the next call\n",
+              "  // to uploadFilesContinue from Python.\n",
+              "  outputElement.steps = steps;\n",
+              "\n",
+              "  return _uploadFilesContinue(outputId);\n",
+              "}\n",
+              "\n",
+              "// This is roughly an async generator (not supported in the browser yet),\n",
+              "// where there are multiple asynchronous steps and the Python side is going\n",
+              "// to poll for completion of each step.\n",
+              "// This uses a Promise to block the python side on completion of each step,\n",
+              "// then passes the result of the previous step as the input to the next step.\n",
+              "function _uploadFilesContinue(outputId) {\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  const steps = outputElement.steps;\n",
+              "\n",
+              "  const next = steps.next(outputElement.lastPromiseValue);\n",
+              "  return Promise.resolve(next.value.promise).then((value) => {\n",
+              "    // Cache the last promise value to make it available to the next\n",
+              "    // step of the generator.\n",
+              "    outputElement.lastPromiseValue = value;\n",
+              "    return next.value.response;\n",
+              "  });\n",
+              "}\n",
+              "\n",
+              "/**\n",
+              " * Generator function which is called between each async step of the upload\n",
+              " * process.\n",
+              " * @param {string} inputId Element ID of the input file picker element.\n",
+              " * @param {string} outputId Element ID of the output display.\n",
+              " * @return {!Iterable<!Object>} Iterable of next steps.\n",
+              " */\n",
+              "function* uploadFilesStep(inputId, outputId) {\n",
+              "  const inputElement = document.getElementById(inputId);\n",
+              "  inputElement.disabled = false;\n",
+              "\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  outputElement.innerHTML = '';\n",
+              "\n",
+              "  const pickedPromise = new Promise((resolve) => {\n",
+              "    inputElement.addEventListener('change', (e) => {\n",
+              "      resolve(e.target.files);\n",
+              "    });\n",
+              "  });\n",
+              "\n",
+              "  const cancel = document.createElement('button');\n",
+              "  inputElement.parentElement.appendChild(cancel);\n",
+              "  cancel.textContent = 'Cancel upload';\n",
+              "  const cancelPromise = new Promise((resolve) => {\n",
+              "    cancel.onclick = () => {\n",
+              "      resolve(null);\n",
+              "    };\n",
+              "  });\n",
+              "\n",
+              "  // Wait for the user to pick the files.\n",
+              "  const files = yield {\n",
+              "    promise: Promise.race([pickedPromise, cancelPromise]),\n",
+              "    response: {\n",
+              "      action: 'starting',\n",
+              "    }\n",
+              "  };\n",
+              "\n",
+              "  cancel.remove();\n",
+              "\n",
+              "  // Disable the input element since further picks are not allowed.\n",
+              "  inputElement.disabled = true;\n",
+              "\n",
+              "  if (!files) {\n",
+              "    return {\n",
+              "      response: {\n",
+              "        action: 'complete',\n",
+              "      }\n",
+              "    };\n",
+              "  }\n",
+              "\n",
+              "  for (const file of files) {\n",
+              "    const li = document.createElement('li');\n",
+              "    li.append(span(file.name, {fontWeight: 'bold'}));\n",
+              "    li.append(span(\n",
+              "        `(${file.type || 'n/a'}) - ${file.size} bytes, ` +\n",
+              "        `last modified: ${\n",
+              "            file.lastModifiedDate ? file.lastModifiedDate.toLocaleDateString() :\n",
+              "                                    'n/a'} - `));\n",
+              "    const percent = span('0% done');\n",
+              "    li.appendChild(percent);\n",
+              "\n",
+              "    outputElement.appendChild(li);\n",
+              "\n",
+              "    const fileDataPromise = new Promise((resolve) => {\n",
+              "      const reader = new FileReader();\n",
+              "      reader.onload = (e) => {\n",
+              "        resolve(e.target.result);\n",
+              "      };\n",
+              "      reader.readAsArrayBuffer(file);\n",
+              "    });\n",
+              "    // Wait for the data to be ready.\n",
+              "    let fileData = yield {\n",
+              "      promise: fileDataPromise,\n",
+              "      response: {\n",
+              "        action: 'continue',\n",
+              "      }\n",
+              "    };\n",
+              "\n",
+              "    // Use a chunked sending to avoid message size limits. See b/62115660.\n",
+              "    let position = 0;\n",
+              "    do {\n",
+              "      const length = Math.min(fileData.byteLength - position, MAX_PAYLOAD_SIZE);\n",
+              "      const chunk = new Uint8Array(fileData, position, length);\n",
+              "      position += length;\n",
+              "\n",
+              "      const base64 = btoa(String.fromCharCode.apply(null, chunk));\n",
+              "      yield {\n",
+              "        response: {\n",
+              "          action: 'append',\n",
+              "          file: file.name,\n",
+              "          data: base64,\n",
+              "        },\n",
+              "      };\n",
+              "\n",
+              "      let percentDone = fileData.byteLength === 0 ?\n",
+              "          100 :\n",
+              "          Math.round((position / fileData.byteLength) * 100);\n",
+              "      percent.textContent = `${percentDone}% done`;\n",
+              "\n",
+              "    } while (position < fileData.byteLength);\n",
+              "  }\n",
+              "\n",
+              "  // All done.\n",
+              "  yield {\n",
+              "    response: {\n",
+              "      action: 'complete',\n",
+              "    }\n",
+              "  };\n",
+              "}\n",
+              "\n",
+              "scope.google = scope.google || {};\n",
+              "scope.google.colab = scope.google.colab || {};\n",
+              "scope.google.colab._files = {\n",
+              "  _uploadFiles,\n",
+              "  _uploadFilesContinue,\n",
+              "};\n",
+              "})(self);\n",
+              "</script> "
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Saving SCRIPT(ATUALIZADO) PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.R to SCRIPT(ATUALIZADO) PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.R\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!unzip -o atu_git.zip"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_pVpeFIzOgHr",
+        "outputId": "6493964b-cc5b-47eb-bc58-7c283e62fdbb"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "unzip:  cannot find or open atu_git.zip, atu_git.zip.zip or atu_git.zip.ZIP.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!ls -la\n",
+        "!find atu_git -maxdepth 2 -type f"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Uh-3AwFsOrmo",
+        "outputId": "8dfae028-3a71-4da7-b2f0-12e01af5d5d2"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "total 26288\n",
+            "drwxr-xr-x 5 root root     4096 Aug 19 18:13  .\n",
+            "drwxr-xr-x 1 root root     4096 Aug 19 18:08  ..\n",
+            "-rw-r--r-- 1 root root     7549 Aug 19 18:08 'Apresentaçao vendas R.R'\n",
+            "drwxr-xr-x 3 root root     4096 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO_files'\n",
+            "-rw-r--r-- 1 root root    36200 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO.html'\n",
+            "-rw-r--r-- 1 root root     9148 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO.qmd'\n",
+            "drwxr-xr-x 8 root root     4096 Aug 19 18:09  .git\n",
+            "-rw-r--r-- 1 root root   217996 Aug 19 18:08 'Lista 1.docx'\n",
+            "-rw-r--r-- 1 root root        0 Aug 19 18:08  main\n",
+            "drwxr-xr-x 3 root root     4096 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA_files'\n",
+            "-rw-r--r-- 1 root root    69066 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.html'\n",
+            "-rw-r--r-- 1 root root    13188 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.qmd'\n",
+            "-rw-r--r-- 1 root root   274216 Aug 19 18:08 'Relatorio series pib.docx'\n",
+            "-rw-r--r-- 1 root root   262664 Aug 19 18:08 'relatorio series vendas.docx'\n",
+            "-rw-r--r-- 1 root root    21532 Aug 19 18:13 'SCRIPT(ATUALIZADO) PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.R'\n",
+            "-rw-r--r-- 1 root root     3708 Aug 19 18:08 'SCRIPT CERVEJA.R'\n",
+            "-rw-r--r-- 1 root root    11302 Aug 19 18:08 'script lista 1.R'\n",
+            "-rw-r--r-- 1 root root    12132 Aug 19 18:08 'script pib.R'\n",
+            "-rw-r--r-- 1 root root    10330 Aug 19 18:08 'script vendas.R'\n",
+            "-rw-r--r-- 1 root root  6509279 Aug 19 18:08 'slide series pib (tendencia).pdf'\n",
+            "-rw-r--r-- 1 root root 19411546 Aug 19 18:08 'slide series vendas (sazonalidade).pdf'\n",
+            "find: ‘atu_git’: No such file or directory\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!cp -r atu_git/* /content/series_temporais/"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "jLxn274xOxiI",
+        "outputId": "e989e99d-019b-4ad5-d794-9df00739cb0f"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "cp: cannot stat 'atu_git/*': No such file or directory\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "%cd /content/series_temporais"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1bxn3ukYOz3w",
+        "outputId": "43441485-7f22-426a-bbee-58282bc485d9"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "/content/series_temporais\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!git status"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "x1zOo5U5O2P4",
+        "outputId": "5b718e96-b989-471d-dd08-ee1abf990b13"
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "On branch main\n",
+            "Your branch is up to date with 'origin/main'.\n",
+            "\n",
+            "Untracked files:\n",
+            "  (use \"git add <file>...\" to include in what will be committed)\n",
+            "\t\u001b[31m\"SCRIPT(ATUALIZADO) PRODU\\303\\207\\303\\203O DE CERVEJA NA AUSTR\\303\\201LIA.R\"\u001b[m\n",
+            "\n",
+            "nothing added to commit but untracked files present (use \"git add\" to track)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!git add ."
+      ],
+      "metadata": {
+        "id": "yuWz1hmfO4WA"
+      },
+      "execution_count": 14,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!git commit -m \"Adiciona material atu_git\""
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "j1iUXy-hO6O0",
+        "outputId": "dbccf247-c58a-418d-aa6c-a87be0b63d03"
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Author identity unknown\n",
+            "\n",
+            "*** Please tell me who you are.\n",
+            "\n",
+            "Run\n",
+            "\n",
+            "  git config --global user.email \"you@example.com\"\n",
+            "  git config --global user.name \"Your Name\"\n",
+            "\n",
+            "to set your account's default identity.\n",
+            "Omit --global to set the identity only in this repository.\n",
+            "\n",
+            "fatal: unable to auto-detect email address (got 'root@d193892246c3.(none)')\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!git push origin main"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "YUudMibhO-Mu",
+        "outputId": "7a83aa8f-468b-4b9f-df50-2309c4675e72"
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "fatal: could not read Username for 'https://github.com': No such device or address\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "%cd /content/series_temporais\n",
+        "\n",
+        "!git status\n",
+        "!git add .\n",
+        "!git commit -m \"Adiciona material da análise\"\n",
+        "!git push origin main"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "sCL7BIlvPA1R",
+        "outputId": "816293e8-7d61-4736-bb16-78fed89114f6"
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "/content/series_temporais\n",
+            "On branch main\n",
+            "Your branch is up to date with 'origin/main'.\n",
+            "\n",
+            "Changes to be committed:\n",
+            "  (use \"git restore --staged <file>...\" to unstage)\n",
+            "\t\u001b[32mnew file:   \"SCRIPT(ATUALIZADO) PRODU\\303\\207\\303\\203O DE CERVEJA NA AUSTR\\303\\201LIA.R\"\u001b[m\n",
+            "\n",
+            "Author identity unknown\n",
+            "\n",
+            "*** Please tell me who you are.\n",
+            "\n",
+            "Run\n",
+            "\n",
+            "  git config --global user.email \"you@example.com\"\n",
+            "  git config --global user.name \"Your Name\"\n",
+            "\n",
+            "to set your account's default identity.\n",
+            "Omit --global to set the identity only in this repository.\n",
+            "\n",
+            "fatal: unable to auto-detect email address (got 'root@d193892246c3.(none)')\n",
+            "fatal: could not read Username for 'https://github.com': No such device or address\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "%cd /content/series_temporais\n",
+        "!git status"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "b58rc50_PG1n",
+        "outputId": "1ce33325-e9fb-4a24-d7f7-80e26b0631e4"
+      },
+      "execution_count": 18,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "/content/series_temporais\n",
+            "On branch main\n",
+            "Your branch is up to date with 'origin/main'.\n",
+            "\n",
+            "Changes to be committed:\n",
+            "  (use \"git restore --staged <file>...\" to unstage)\n",
+            "\t\u001b[32mnew file:   \"SCRIPT(ATUALIZADO) PRODU\\303\\207\\303\\203O DE CERVEJA NA AUSTR\\303\\201LIA.R\"\u001b[m\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!ls -la"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "5FAzBqaRPJrC",
+        "outputId": "b1d6af27-4cae-41f2-eab1-c9fcaa7cf8f4"
+      },
+      "execution_count": 19,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "total 26288\n",
+            "drwxr-xr-x 5 root root     4096 Aug 19 18:13  .\n",
+            "drwxr-xr-x 1 root root     4096 Aug 19 18:08  ..\n",
+            "-rw-r--r-- 1 root root     7549 Aug 19 18:08 'Apresentaçao vendas R.R'\n",
+            "drwxr-xr-x 3 root root     4096 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO_files'\n",
+            "-rw-r--r-- 1 root root    36200 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO.html'\n",
+            "-rw-r--r-- 1 root root     9148 Aug 19 18:08 'ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO.qmd'\n",
+            "drwxr-xr-x 8 root root     4096 Aug 19 18:15  .git\n",
+            "-rw-r--r-- 1 root root   217996 Aug 19 18:08 'Lista 1.docx'\n",
+            "-rw-r--r-- 1 root root        0 Aug 19 18:08  main\n",
+            "drwxr-xr-x 3 root root     4096 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA_files'\n",
+            "-rw-r--r-- 1 root root    69066 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.html'\n",
+            "-rw-r--r-- 1 root root    13188 Aug 19 18:08 'Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.qmd'\n",
+            "-rw-r--r-- 1 root root   274216 Aug 19 18:08 'Relatorio series pib.docx'\n",
+            "-rw-r--r-- 1 root root   262664 Aug 19 18:08 'relatorio series vendas.docx'\n",
+            "-rw-r--r-- 1 root root    21532 Aug 19 18:13 'SCRIPT(ATUALIZADO) PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.R'\n",
+            "-rw-r--r-- 1 root root     3708 Aug 19 18:08 'SCRIPT CERVEJA.R'\n",
+            "-rw-r--r-- 1 root root    11302 Aug 19 18:08 'script lista 1.R'\n",
+            "-rw-r--r-- 1 root root    12132 Aug 19 18:08 'script pib.R'\n",
+            "-rw-r--r-- 1 root root    10330 Aug 19 18:08 'script vendas.R'\n",
+            "-rw-r--r-- 1 root root  6509279 Aug 19 18:08 'slide series pib (tendencia).pdf'\n",
+            "-rw-r--r-- 1 root root 19411546 Aug 19 18:08 'slide series vendas (sazonalidade).pdf'\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!find . -maxdepth 2 -type f"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "tmDoUMd6PMoH",
+        "outputId": "737bd926-dbfb-4011-9dbc-06543f6c88e8"
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "./slide series vendas (sazonalidade).pdf\n",
+            "./Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.qmd\n",
+            "./ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO.qmd\n",
+            "./SCRIPT(ATUALIZADO) PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.R\n",
+            "./main\n",
+            "./script lista 1.R\n",
+            "./SCRIPT CERVEJA.R\n",
+            "./relatorio series vendas.docx\n",
+            "./Lista 1.docx\n",
+            "./Apresentaçao vendas R.R\n",
+            "./Relatorio ANÁLISE DE SÉRIES TEMPORAIS DA PRODUÇÃO DE CERVEJA NA AUSTRÁLIA.html\n",
+            "./script vendas.R\n",
+            "./slide series pib (tendencia).pdf\n",
+            "./ESCRITA RELATORIO SERIE SAZONAL ATUALIZADO.html\n",
+            "./Relatorio series pib.docx\n",
+            "./script pib.R\n",
+            "./.git/description\n",
+            "./.git/packed-refs\n",
+            "./.git/ORIG_HEAD\n",
+            "./.git/HEAD\n",
+            "./.git/FETCH_HEAD\n",
+            "./.git/index\n",
+            "./.git/config\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!git log --oneline -5"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ephf4rWpPPC4",
+        "outputId": "bd45eb8a-1ee1-4665-b8ab-686ec0a491fb"
+      },
+      "execution_count": 21,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\u001b[33m7420488\u001b[m\u001b[33m (\u001b[m\u001b[1;36mHEAD -> \u001b[m\u001b[1;32mmain\u001b[m\u001b[33m, \u001b[m\u001b[1;31morigin/main\u001b[m\u001b[33m, \u001b[m\u001b[1;31morigin/HEAD\u001b[m\u001b[33m)\u001b[m Atualização do projeto\n",
+            "\u001b[33m5209185\u001b[m primeiro commit\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "!git remote -v"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "4L6ty5tiPR2J",
+        "outputId": "d0a81963-7520-4b36-cd41-1098df6c3e91"
+      },
+      "execution_count": 22,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "origin\thttps://github.com/mariahelenamacedo-sys/series_temporais.git (fetch)\n",
+            "origin\thttps://github.com/mariahelenamacedo-sys/series_temporais.git (push)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "%cd /content/series_temporais\n",
+        "!git status\n",
+        "!git log --oneline -3\n",
+        "!git remote -v"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "fuZzGHmBPUtg",
+        "outputId": "eb8321fb-6e01-4a3e-c95b-f626d93d9fab"
+      },
+      "execution_count": 23,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "/content/series_temporais\n",
+            "On branch main\n",
+            "Your branch is up to date with 'origin/main'.\n",
+            "\n",
+            "Changes to be committed:\n",
+            "  (use \"git restore --staged <file>...\" to unstage)\n",
+            "\t\u001b[32mnew file:   \"SCRIPT(ATUALIZADO) PRODU\\303\\207\\303\\203O DE CERVEJA NA AUSTR\\303\\201LIA.R\"\u001b[m\n",
+            "\n",
+            "\u001b[33m7420488\u001b[m\u001b[33m (\u001b[m\u001b[1;36mHEAD -> \u001b[m\u001b[1;32mmain\u001b[m\u001b[33m, \u001b[m\u001b[1;31morigin/main\u001b[m\u001b[33m, \u001b[m\u001b[1;31morigin/HEAD\u001b[m\u001b[33m)\u001b[m Atualização do projeto\n",
+            "\u001b[33m5209185\u001b[m primeiro commit\n",
+            "origin\thttps://github.com/mariahelenamacedo-sys/series_temporais.git (fetch)\n",
+            "origin\thttps://github.com/mariahelenamacedo-sys/series_temporais.git (push)\n"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOP6tVlO3mBJJv0lNhTLPIx",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "display_name": "Python 3",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
